@@ -157,9 +157,13 @@ class IriTest < Minitest::Test
 
   def test_appends_path
     assert_equal(
-      'http://google/a/b/z+%2F+7/42?x=3',
+      'http://google/a/b/z%20%2F%207/42?x=3',
       Iri.new('http://google/a/b?x=3').append('z / 7').append(42.to_s).to_s
     )
+  end
+
+  def test_appends_path_with_space
+    assert_equal('https://example.com/docs/section%201', Iri.new('https://example.com/docs').append('section 1').to_s)
   end
 
   def test_appends_to_empty_ending
