@@ -10,8 +10,8 @@ GEM
       logger
     ast (2.4.3)
     builder (3.3.0)
-    drb (2.2.3)
-    erb (6.0.7)
+    drb (2.3.0)
+    erb (6.1.0)
     json (3.2.0)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -28,9 +28,9 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    prism (2.1.0)
-    prism (2.1.0-arm64-darwin)
-    prism (2.1.0-x64-mingw-ucrt)
+    prism (2.2.0)
+    prism (2.2.0-arm64-darwin)
+    prism (2.2.0-x64-mingw-ucrt)
     racc (1.8.1)
     rainbow (3.1.1)
     rake (13.4.2)
