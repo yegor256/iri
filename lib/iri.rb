@@ -388,7 +388,7 @@ class Iri
     part = part.to_s
     raise(ArgumentError, "The part can't be empty") if part.empty?
     modify do |c|
-      c.path = c.path + ((c.path.end_with?('/') ? '' : '/') + URI.encode_www_form_component(part.to_s))
+      c.path = c.path + (c.path.end_with?('/') ? '' : '/') + URI.encode_www_form_component(part.to_s).gsub('+', '%20')
     end
   end
 
