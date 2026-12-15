@@ -185,9 +185,13 @@ class IriTest < Minitest::Test
 
   def test_appends_path
     assert_equal(
-      'http://google/a/b/z+%2F+7/42?x=3',
+      'http://google/a/b/z%20%2F%207/42?x=3',
       Iri.new('http://google/a/b?x=3').append('z / 7').append(42.to_s).to_s
     )
+  end
+
+  def test_appends_path_with_space
+    assert_equal('https://example.com/docs/section%201', Iri.new('https://example.com/docs').append('section 1').to_s)
   end
 
   def test_appends_to_empty_ending
@@ -217,6 +221,30 @@ class IriTest < Minitest::Test
   def test_keeps_valueless_query_param_with_values
     assert_equal('http://google/?debug&b=2', Iri.new('http://google/?debug&a=1').del(:a).add(b: 2).to_s)
     assert_equal('http://google/?a=&debug&b=2', Iri.new('http://google/?a=&debug').add(b: 2).to_s)
+  end
+
+  def test_replaces_query_param_with_nil
+    assert_equal(
+      'http://google/',
+      Iri.new('http://google/?a=1').over(a: nil).to_s,
+      'Nil value in over must remove the parameter, not leave a dangling question mark'
+    )
+  end
+
+  def test_replaces_query_param_with_nil_keeps_others
+    assert_equal(
+      'http://google/?b=2',
+      Iri.new('http://google/?a=1&b=2').over(a: nil).to_s,
+      'Nil value in over must remove only the nil-valued parameter'
+    )
+  end
+
+  def test_del_of_last_param_leaves_no_question_mark
+    assert_equal(
+      'http://google/',
+      Iri.new('http://google/?a=1').del('a').to_s,
+      'Removing the last query parameter must not leave a dangling question mark'
+    )
   end
 
   def test_rejects_nil_uri
