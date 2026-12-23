@@ -28,17 +28,17 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    prism (2.2.0)
-    prism (2.2.0-arm64-darwin)
-    prism (2.2.0-x64-mingw-ucrt)
+    prism (2.3.0)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x64-mingw-ucrt)
     racc (1.8.1)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.2.0)
+    rbs (4.4.0)
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -97,7 +97,7 @@ DEPENDENCIES
   minitest (~> 6.0)
   minitest-reporters (~> 1.7)
   rake (~> 13.2)
-  rdoc (= 8.1.0)
+  rdoc (= 8.2.0)
   rubocop (~> 1.74)
   rubocop-elegant (~> 0.5)
   rubocop-minitest (~> 0.38)
