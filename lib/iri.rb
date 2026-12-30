@@ -264,7 +264,7 @@ class Iri
   # @see #host
   def port(val)
     raise(ArgumentError, "The port can't be nil") if val.nil?
-    val = Integer(val)
+    val = val.is_a?(String) ? Integer(val, 10) : Integer(val)
     raise(ArgumentError, "The port can't be negative") if val.negative?
     raise(ArgumentError, "The port can't be zero") if val.zero?
     raise(ArgumentError, "The port can't be larger than 65535") if val > 65_535
