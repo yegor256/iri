@@ -119,6 +119,15 @@ class IriTest < Minitest::Test
     assert_equal('http://localhost:443/', Iri.new('http://localhost/').port(443).to_s)
   end
 
+  def test_parses_zero_padded_port_as_decimal
+    assert_equal('https://localhost:80/', Iri.new('https://localhost/').port('0080').to_s)
+    assert_equal('https://localhost:1000/', Iri.new('https://localhost/').port('01000').to_s)
+  end
+
+  def test_parses_string_port_as_decimal
+    assert_equal('http://localhost:8080/', Iri.new('http://localhost/').port('8080').to_s)
+  end
+
   def test_host_with_no_scheme
     assert_equal('http://localhost/hi', Iri.new.host('localhost').append('hi').to_s)
   end
@@ -337,5 +346,11 @@ class IriTest < Minitest::Test
 
   def test_accepts_the_maximum_port
     assert_equal('http://google.com:65535/', Iri.new('http://google.com/').port(65_535).to_s)
+  end
+
+  def test_rejects_non_decimal_string_port
+    assert_raises(ArgumentError) do
+      Iri.new('http://google.com').port('0x1f90')
+    end
   end
 end
