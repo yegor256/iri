@@ -353,4 +353,12 @@ class IriTest < Minitest::Test
       Iri.new('http://google.com').port('0x1f90')
     end
   end
+
+  def test_keeps_address_supplied_at_construction
+    input = String.new('https://example.com/first')
+    iri = Iri.new(input)
+    input.replace('https://example.com/second')
+    assert_equal('https://example.com/first', iri.to_s)
+    assert_equal('https://example.com/first', iri.to_uri.to_s)
+  end
 end
